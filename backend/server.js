@@ -80,20 +80,17 @@ app.use(
 // ======================================================
 // MONGODB
 // ======================================================
-
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
+    console.log("MongoDB Connected ✅");
 
-    console.log(
-      "MongoDB Connected"
-    );
-
+    server.listen(5000, () => {
+      console.log("Server Running on Port 5000 🚀");
+    });
   })
-  .catch((err) => {
-
-    console.log(err);
-
+  .catch((error) => {
+    console.log(error);
   });
 
 // ======================================================
@@ -432,14 +429,3 @@ io.on(
 
 const PORT =
   process.env.PORT || 5000;
-
-server.listen(
-  PORT,
-
-  () => {
-
-    console.log(
-      `Server running on port ${PORT}`
-    );
-  }
-);
